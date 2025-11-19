@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Onahi 🌸❤️</title>
+<link rel="stylesheet" href="style.css">
+<script>
+// autoplay helper: try play and unlock on first interaction
+function tryPlayAudio(){ const a=document.getElementById('bgm'); if(!a) return; a.play().catch(()=>{}); }
+document.addEventListener('DOMContentLoaded', ()=>{ tryPlayAudio(); document.body.addEventListener('click', tryPlayAudio, {once:true}); document.body.addEventListener('touchstart', tryPlayAudio, {once:true}); });
+</script>
+</head>
+<body>
+
+<audio id="bgm" src="audio.mp3" autoplay loop playsinline></audio>
+
+<!-- PAGE 1: Intro -->
+<section class="page" id="page1">
+  <div class="card">
+    <h1 class="intro-title">Who’s cooking indomie and egg? 🍜🥚</h1>
+    <div class="row">
+      <img src="img1.jpeg" alt="img1" class="photo">
+      <img src="img2.jpeg" alt="img2" class="photo">
+    </div>
+    <button class="btn" data-target="page2">✨ Tap to continue ✨</button>
+  </div>
+</section>
+
+<!-- PAGE 2: Name entry -->
+<section class="page hidden" id="page2">
+  <div class="card">
+    <h2>Enter your name</h2>
+    <input id="nameInput" class="input" placeholder="Type your name" autocomplete="off">
+    <div>
+      <button class="btn" id="enterBtn">Enter</button>
+    </div>
+    <p class="hint">Hint: only Onahi can continue 💗</p>
+  </div>
+</section>
+
+<!-- PAGE 3: Hamilton-themed -->
+<section class="page hidden" id="page3">
+  <div class="card hamilton">
+    <h2 class="ham-title">You Are My Revolution, Onahi 🌸❤️</h2>
+    <div class="star" aria-hidden="true">★</div>
+    <div class="ham-text">
+      <p>Like a spotlight on the stage your presence commands the room</p>
+      <p>You are bold and bright and unforgettable</p>
+    </div>
+    <button class="btn" data-target="page4">Continue ⭐</button>
+  </div>
+</section>
+
+<!-- PAGE 4: Cute & Sweet Romantic -->
+<section class="page hidden" id="page4">
+  <div class="card romantic">
+    <h2 class="title">For You, Onahi 🌸💞</h2>
+    <div class="heart-row" aria-hidden="true">
+      <span class="heart">💗</span><span class="heart">💞</span><span class="heart">💘</span>
+    </div>
+    <div class="content-box">
+      <p>You have this gentle unforgettable presence The world feels softer and warmer with you in it</p>
+      <p>Some people leave a sweet imprint just by being themselves That is you always 💗✨</p>
+    </div>
+    <button class="btn" data-target="page5">Continue 💞</button>
+  </div>
+</section>
+
+<!-- PAGE 5: Final heartfelt message -->
+<section class="page hidden" id="page5">
+  <div class="card final">
+    <h2 class="title">A Note</h2>
+    <p class="message">
+Onahi you walked into my world so quietly
+yet somehow you changed the entire atmosphere
+
+You make everything softer
+and sweeter in ways I never expected
+Your kindness feels like a warm light in a dark room
+and your presence settles me more than you know
+
+Thank you for being gentle
+for being real
+for being someone I can laugh with
+and someone I can trust
+
+You are thoughtful
+you are beautiful
+and you are the kind of person
+people search years to find
+
+I appreciate you
+deeply
+quietly
+and with a full heart
+❤️🌸✨
+    </p>
+    <div class="small">Made with care Manny</div>
+  </div>
+</section>
+
+<script>
+// navigation helper
+document.querySelectorAll('[data-target]').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    const target = btn.getAttribute('data-target');
+    showPage(target);
+    const a = document.getElementById('bgm'); if(a) a.play().catch(()=>{});
+  });
+});
+document.getElementById('enterBtn').addEventListener('click', ()=>{
+  const v = (document.getElementById('nameInput').value||'').trim().toLowerCase();
+  if(v === 'onahi'){ showPage('page3'); } else { alert('Try again ❤️'); }
+});
+function showPage(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.add('hidden'));
+  document.getElementById(id).classList.remove('hidden');
+  window.scrollTo(0,0);
+}
+</script>
+
+</body>
+</html>
